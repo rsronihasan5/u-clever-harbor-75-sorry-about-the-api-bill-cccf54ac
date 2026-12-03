@@ -47,6 +47,11 @@ def main():
     path = os.path.join(OUTPUT_DIR, "entry.txt")
     with open(path, "w", encoding="utf-8", newline="") as f:
         f.write(ENTRY)
+    # Read the file back and verify byte-for-byte.
+    with open(path, "r", encoding="utf-8", newline="") as f:
+        written = f.read()
+    if written != ENTRY:
+        raise SystemExit("read-back mismatch: entry.txt does not match the entry")
     return 0
 
 
