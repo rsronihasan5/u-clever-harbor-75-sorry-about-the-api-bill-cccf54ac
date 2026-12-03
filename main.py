@@ -52,6 +52,9 @@ def main():
         written = f.read()
     if written != ENTRY:
         raise SystemExit("read-back mismatch: entry.txt does not match the entry")
+    # Validate the on-disk content against the gate as well.
+    if not (1 <= len(written) <= 140) or not written.strip() or len(written.split()) > 20:
+        raise SystemExit("read-back gate check failed")
     return 0
 
 
